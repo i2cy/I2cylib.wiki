@@ -86,7 +86,7 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > >
 > > **`is_open(self, host, port)`**
 > > >
-> > > **Return 返回:** `dict`
+> > > **Return 返回:** `bool`
 > > >
 > > > Return the selected target. If the target is not exists, returns `None`.
 > > >
@@ -94,8 +94,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |     host         |(str >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-> > > |     port         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+> > > |     host         |(str) Set the target host. 目标地址|
+> > > |     port         |(int) Set the target port. 目标端口|
 
 
 
