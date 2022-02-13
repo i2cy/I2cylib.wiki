@@ -30,11 +30,17 @@ A port scanning tool, which has its own command line version, use command `i2sca
 
 #### **I2Target**
 > **`class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)`**
-> > Base 基类: object
+> > **Base 基类:** `object`
 > >
-> > all scanner are based on `I2Target` object
+> > **Return 返回:** `I2Target`
 > >
-> > 所有的扫描器类都是以`I2Target`为父类
+> > All scanner are based on `I2Target` object.
+> >
+> > 所有的扫描器类都是以`I2Target`为父类。
+> >
+> > `I2Target` is subscriptable, usage: `I2Target[host][port]`, this returns the port status of the target host.
+> >
+> > `I2Target`可以作为一个二维字典对指定的地址的端口状态进行查询，用法：`I2Target[host][port]`。
 > >
 > > | Arguments 形参     |                                                                                          |
 > > |--------------------|------------------------------------------------------------------------------------------|
@@ -43,7 +49,29 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > | max_thread_allowed |(`int` >=1 default: 512) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
 > > |      echo          |(`i2cy.utils.stdout.Echo` default: None) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
 > >
+> > **`__len__(self)`**
+> > >
+> > > **Return 返回:** `int`
+> > >
+> > > Return the value of len(hosts) * len(ports).
+> > >
+> > > 返回端口状态二维字典总数
+> >
+> > **`__getitem__(self, item)`**
+> > >
+> > > **Return 返回:** `dict`
+> > >
+> > > Return all ports status dict of the target host.
+> > >
+> > > 返回目标地址的所有端口的状态字典。
+> > >
+> > > |  Arguments 形参  |                                                                                          |
+> > > |------------------|------------------------------------------------------------------------------------------|
+> > > |   item           |(str) Target host. 目标地址（不含端口）|
+> >
 > > **`scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")`**
+> > >
+> > > **Return 返回:** `I2Target`
 > > >
 > > > Start the scanner to scan target ports.
 > > >
@@ -55,6 +83,19 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > > |     wait         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
 > > > |   verbose        |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
 > > > |     msg      |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+> >
+> > **`is_open(self, host, port)`**
+> > >
+> > > **Return 返回:** `dict`
+> > >
+> > > Return the selected target. If the target is not exists, returns `None`.
+> > >
+> > > 返回目标地址的指定端口的状态，若目标地址的目标端口不存在，则返回`None`。
+> > >
+> > > |  Arguments 形参  |                                                                                          |
+> > > |------------------|------------------------------------------------------------------------------------------|
+> > > |     host         |(str >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+> > > |     port         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
 
 
 
