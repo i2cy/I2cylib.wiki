@@ -9,17 +9,17 @@ _Notice: All protected API are not displayed in this document._
 _注意：所有受保护的接口都不在此文档中显示_
 
 ## API Catalogue | API目录
-* [`i2cylib.network`  网络](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#network--%E7%BD%91%E7%BB%9C)
-* [`i2cylib.crypto`  加密](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#crypto--%E5%8A%A0%E5%AF%86)
-* [`i2cylib.filesystem`  文件系统](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#filesystem--%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F)
-* [`i2cylib.database`  数据库](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#database--%E6%95%B0%E6%8D%AE%E5%BA%93)
-* [`i2cylib.engineering`  工程、自动化](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#engineering--%E5%B7%A5%E7%A8%8B%E8%87%AA%E5%8A%A8%E5%8C%96)
-* [`i2cylib.utils`  实用工具](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#utils--%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7)
+* [`i2cylib.network`  网络](https://github.com/i2cy/I2cylib/wiki/API-Document#network--%E7%BD%91%E7%BB%9C)
+* [`i2cylib.crypto`  加密](https://github.com/i2cy/I2cylib/wiki/API-Document#crypto--%E5%8A%A0%E5%AF%86)
+* [`i2cylib.filesystem`  文件系统](https://github.com/i2cy/I2cylib/wiki/API-Document#filesystem--%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F)
+* [`i2cylib.database`  数据库](https://github.com/i2cy/I2cylib/wiki/API-Document#database--%E6%95%B0%E6%8D%AE%E5%BA%93)
+* [`i2cylib.engineering`  工程、自动化](https://github.com/i2cy/I2cylib/wiki/API-Document#engineering--%E5%B7%A5%E7%A8%8B%E8%87%AA%E5%8A%A8%E5%8C%96)
+* [`i2cylib.utils`  实用工具](https://github.com/i2cy/I2cylib/wiki/API-Document#utils--%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7)
 
 ## Network | 网络
 
 ### `i2cylib.network` sub catalogue | 子目录
-* [`i2cylib.network.I2Scan`  _port scanner | 端口扫描_](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#i2cylibnetworki2scan-source-%E6%BA%90%E7%A0%81)
+* [`i2cylib.network.I2Scan`  _port scanner | 端口扫描_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2cylibnetworki2scan-source-%E6%BA%90%E7%A0%81)
 * `i2cylib.network.I2TCP`  _secured socket based on TCP | 高度封装的TCP安全套接字通讯接口_
 * `i2cylib.network.i2tcp_basic` _the base classes of I2TCP (protected) | I2TCP基类（保留）_
 
