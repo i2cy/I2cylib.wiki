@@ -4,6 +4,9 @@ I2cyLib, a multifunctional Python library created by I2cy, aims to cover multipl
 
 `I2cyLib`是I2cy常年创建积累的多方向功能库，涵盖有文件系统、网络通讯、网络安全、密码学工具、工程控制、数据库等接口。
 
+_Notice: All protected API are not displayed in this document._
+
+_注意：所有受保护的接口都不在此文档中显示_
 
 ## API Catalogue | API目录
 * [`i2cylib.network`  网络](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#network--%E7%BD%91%E7%BB%9C)
@@ -14,19 +17,44 @@ I2cyLib, a multifunctional Python library created by I2cy, aims to cover multipl
 * [`i2cylib.utils`  实用工具](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#utils--%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7)
 
 ## Network | 网络
-### `i2cylib.network` sub catalogue | 子目录
-* `i2cylib.network.I2Scan`
-* `i2cylib.network.I2TCP`
-* `i2cylib.network.i2tcp_basic`
 
-### `i2cylib.network.I2Scan`
+### `i2cylib.network` sub catalogue | 子目录
+* `i2cylib.network.I2Scan`  _port scanner | 端口扫描_
+* `i2cylib.network.I2TCP`  _secured socket based on TCP | 高度封装的TCP安全套接字通讯接口_
+* `i2cylib.network.i2tcp_basic` _the base classes of I2TCP (protected) | I2TCP基类（保留）_
+
+### `i2cylib.network.I2Scan` [[source 源码]](https://github.com/i2cy/I2cylib/blob/master/i2cylib/network/I2Scan/i2scan.py)
 A port scanning tool, which has its own command line version, use command `i2scan` in terminal for more.
 
 一种端口扫描工具，有提供的接口以程序形式调用，也可在终端中单独使用该工具，使用`i2scan`命令可查看其具体用法。
 
 #### **I2Target**
-> <font color=#2980B9>class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)</font>
-##### Base 基类: object
+> **class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)**
+>> Base 基类: object
+>> all scanner are based on I2Target object
+>>
+>> 所有的扫描器类都是以I2Target为父类
+>>
+| Arguments 形参     |                                                                                          |
+|--------------------|------------------------------------------------------------------------------------------|
+|     hosts          |(List([str])) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+|     ports          |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+| max_thread_allowed |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
+|      echo          |()|
+>>
+>>> **scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")**
+>>>
+>>> Start the scanner to scan target ports.
+>>>
+>>> 启动端口扫描器执行扫描。
+
+|Arguments 形参|                                                                                          |
+|--------------|------------------------------------------------------------------------------------------|
+|   timeout    |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+|     wait     |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+|   verbose    |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
+|     msg      |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+
 
 
 ## Crypto | 加密
