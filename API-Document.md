@@ -14,7 +14,16 @@ I2cyLib, a multifunctional Python library created by I2cy, aims to cover multipl
 * [`i2cylib.utils`  实用工具](https://github.com/i2cy/I2cylib/wiki/API-Document/_edit#utils--%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7)
 
 ## Network | 网络
-`i2cylib.network`
+### `i2cylib.network` sub catalogue | 子目录
+* `i2cylib.network.I2Scan`
+* `i2cylib.network.I2TCP`
+* `i2cylib.network.i2tcp_basic`
+
+### `i2cylib.network.I2Scan`
+A port scanning tool, which has its own command line version, use command `i2scan` in terminal for more.
+
+一种端口扫描工具，有提供的接口以程序形式调用，也可在终端中单独使用该工具，使用`i2scan`命令可查看其具体用法。
+
 
 ## Crypto | 加密
 `i2cylib.crypto`
@@ -29,5 +38,6 @@ I2cyLib, a multifunctional Python library created by I2cy, aims to cover multipl
 `i2cylib.engineering`
 
 ## Utils | 实用工具
+`i2cylib.utils`
 
 
