@@ -29,31 +29,32 @@ A port scanning tool, which has its own command line version, use command `i2sca
 一种端口扫描工具，有提供的接口以程序形式调用，也可在终端中单独使用该工具，使用`i2scan`命令可查看其具体用法。
 
 #### **I2Target**
-> **class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)**
->> Base 基类: object
->> all scanner are based on I2Target object
->>
->> 所有的扫描器类都是以I2Target为父类
->>
-| Arguments 形参     |                                                                                          |
-|--------------------|------------------------------------------------------------------------------------------|
-|     hosts          |(List([str])) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-|     ports          |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
-| max_thread_allowed |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
-|      echo          |()|
->>
->>> **scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")**
->>>
->>> Start the scanner to scan target ports.
->>>
->>> 启动端口扫描器执行扫描。
-
-|Arguments 形参|                                                                                          |
-|--------------|------------------------------------------------------------------------------------------|
-|   timeout    |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-|     wait     |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
-|   verbose    |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
-|     msg      |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+> **`class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)`**
+> > Base 基类: object
+> >
+> > all scanner are based on `I2Target` object
+> >
+> > 所有的扫描器类都是以`I2Target`为父类
+> >
+> > | Arguments 形参     |                                                                                          |
+> > |--------------------|------------------------------------------------------------------------------------------|
+> > |     hosts          |(`List([str])`) Set the target hosts to apply scanner. 设置扫描的目标地址（列表形式）|
+> > |     ports          |(`List([int])`) Set the ports to scan in each host. 设置所需要扫描的端口（列表形式）|
+> > | max_thread_allowed |(`int` >=1 default: 512) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
+> > |      echo          |(`i2cy.utils.stdout.Echo` default: None) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
+> >
+> > **`scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")`**
+> > >
+> > > Start the scanner to scan target ports.
+> > >
+> > > 启动端口扫描器执行扫描。
+> > >
+> > > |  Arguments 形参  |                                                                                          |
+> > > |------------------|------------------------------------------------------------------------------------------|
+> > > |   timeout        |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+> > > |     wait         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+> > > |   verbose        |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
+> > > |     msg      |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
 
 
 
