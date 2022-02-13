@@ -28,7 +28,13 @@ A port scanning tool, which has its own command line version, use command `i2sca
 
 一种端口扫描工具，有提供的接口以程序形式调用，也可在终端中单独使用该工具，使用`i2scan`命令可查看其具体用法。
 
+#### `i2cylib.network.I2Scan` sub catalogue | 子目录
+
+* [`i2cylib.network.I2Scan.I2Target` _Scanner base | 扫描器基类_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2target)
+* [`i2cylib.network.I2Scan.FullScan` _Full connection scanner | 全连接扫描器_](https://github.com/i2cy/I2cylib/wiki/API-Document#fullscan)
+
 #### **I2Target**
+>
 > **`class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)`**
 > > **Base 基类:** `object`
 > >
