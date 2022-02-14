@@ -194,6 +194,7 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 
 * [`i2cylib.network.I2TCP.Client` _I2TCP client | 客户端_](https://github.com/i2cy/I2cylib/wiki/API-Document#client)
 * [`i2cylib.network.I2TCP.Server` _I2TCP server | 服务端_](https://github.com/i2cy/I2cylib/wiki/API-Document#server)
+* [`i2cylib.network.I2TCP.Handler` _I2TCP server handler | 服务端连接处理句柄_](https://github.com/i2cy/I2cylib/wiki/API-Document#handler)
 
 #### **Client**
 >
