@@ -20,7 +20,7 @@ _注意：所有受保护的接口都不在此文档中显示_
 
 ### `i2cylib.network` sub catalogue | 子目录
 * [`i2cylib.network.I2Scan`  _port scanner | 端口扫描_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2cylibnetworki2scan-source-%E6%BA%90%E7%A0%81)
-* `i2cylib.network.I2TCP`  _secured socket based on TCP | 高度封装的TCP安全套接字通讯接口_
+* [`i2cylib.network.I2TCP`  _secured socket based on TCP | 高度封装的TCP安全套接字通讯接口_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2cylibnetworki2tcp-source-%E6%BA%90%E7%A0%81)
 * `i2cylib.network.i2tcp_basic` _the base classes of I2TCP (protected) | I2TCP基类（保留）_
 
 ### `i2cylib.network.I2Scan` [[source 源码]](https://github.com/i2cy/I2cylib/blob/master/i2cylib/network/I2Scan/i2scan.py)
@@ -52,8 +52,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > |--------------------|------------------------------------------------------------------------------------------|
 > > |     hosts          |(`List([str])`) Set the target hosts to apply scanner. 设置扫描的目标地址（列表形式）|
 > > |     ports          |(`List([int])`) Set the ports to scan in each host. 设置所需要扫描的端口（列表形式）|
-> > | max_thread_allowed |(`int` >=1 default: 512) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
-> > |      echo          |(`i2cy.utils.stdout.Echo` default: None) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
+> > | max_thread_allowed |(`int` >=1 default: _512_) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
+> > |      echo          |(`i2cy.utils.stdout.Echo` default: _None_) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
 > >
 > > **`__len__(self)`**
 > > >
@@ -73,7 +73,7 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   item           |(str) Target host. 目标地址（不含端口）|
+> > > |   item           |(`str`) Target host. 目标地址（不含端口）|
 > >
 > > **`scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")`**
 > > >
@@ -85,10 +85,10 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   timeout        |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-> > > |     wait         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
-> > > |   verbose        |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
-> > > |     msg          |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+> > > |   timeout        |(`int` >=0 default: _3_) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+> > > |     wait         |(`bool` default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+> > > |   verbose        |(`bool` default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
+> > > |     msg          |(`bytes` default: _b"GET /index.html HTTP/1.1"_) Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
 > >
 > > **`is_open(self, host, port)`**
 > > >
@@ -100,8 +100,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |     host         |(str) Set the target host. 目标地址|
-> > > |     port         |(int) Set the target port. 目标端口|
+> > > |     host         |(`str`) Set the target host. 目标地址|
+> > > |     port         |(`int`) Set the target port. 目标端口|
 
 #### **FullScan**
 > **`class i2cylib.network.I2Scan.FullScan(hosts, ports, max_thread_allowed=512, echo=None)`**
@@ -121,8 +121,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > |--------------------|------------------------------------------------------------------------------------------|
 > > |     hosts          |(`List([str])`) Set the target hosts to apply scanner. 设置扫描的目标地址（列表形式）|
 > > |     ports          |(`List([int])`) Set the ports to scan in each host. 设置所需要扫描的端口（列表形式）|
-> > | max_thread_allowed |(`int` >=1 default: 512) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
-> > |      echo          |(`i2cy.utils.stdout.Echo` default: None) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
+> > | max_thread_allowed |(`int` >=1 default: _512_) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
+> > |      echo          |(`i2cy.utils.stdout.Echo` default: Echo()) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
 > >
 > > **`__len__(self)`**
 > > >
@@ -142,7 +142,7 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   item           |(str) Target host. 目标地址（不含端口）|
+> > > |   item           |(`str`) Target host. 目标地址（不含端口）|
 > >
 > > **`scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")`**
 > > >
@@ -154,10 +154,10 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   timeout        |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-> > > |     wait         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
-> > > |   verbose        |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
-> > > |     msg          |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+> > > |   timeout        |(`int` >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
+> > > |     wait         |(`bool` default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
+> > > |   verbose        |(`bool` default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
+> > > |     msg          |(`bytes` default: _b"GET /index.html HTTP/1.1"_) Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
 > >
 > > **`is_open(self, host, port)`**
 > > >
@@ -169,8 +169,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |     host         |(str) Set the target host. 目标地址|
-> > > |     port         |(int) Set the target port. 目标端口|
+> > > |     host         |(`str`) Set the target host. 目标地址|
+> > > |     port         |(`int`) Set the target port. 目标端口|
 > >
 > > **`get_feedback(self, host, port)`**
 > > >
@@ -182,8 +182,8 @@ A port scanning tool, which has its own command line version, use command `i2sca
 > > >
 > > > |  Arguments 形参  |                                                                                          |
 > > > |------------------|------------------------------------------------------------------------------------------|
-> > > |     host         |(str) Set the target host. 目标地址|
-> > > |     port         |(int) Set the target port. 目标端口|
+> > > |     host         |(`str`) Set the target host. 目标地址|
+> > > |     port         |(`int`) Set the target port. 目标端口|
 
 ### `i2cylib.network.I2TCP` [[source 源码]](https://github.com/i2cy/I2cylib/blob/master/i2cylib/network/I2TCP)
 A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new generation (version 2.0), which embedded with dynamic token authentication, optional SSL like secured socket layer based on I2TCP, automatic logging system, connection handle distributing system, watchdogs for main thread and connection handler, automatic heartbeat, and more features like package buffer. Both client and server handler can select packages with specified header, while sending extended I2TCP package size up to 16 MB each with automatic package slicing algorithm. Non-encrypted transmission speed reaches 270MB/s (tested on Surface Pro 7+ with 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz). Simplified API makes networking projects much more easier to develop. Use I2TCP to get rid of those annoying low-level raw socket programming without any security issue.
@@ -192,32 +192,32 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 
 #### `i2cylib.network.I2TCP` sub catalogue | 子目录
 
-* [`i2cylib.network.I2Scan.Client` _Scanner base | 扫描器基类_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2target)
-* [`i2cylib.network.I2Scan.Server` _Full connection scanner | 全连接扫描器_](https://github.com/i2cy/I2cylib/wiki/API-Document#fullscan)
+* [`i2cylib.network.I2TCP.Client` _I2TCP client | 客户端_](https://github.com/i2cy/I2cylib/wiki/API-Document#client)
+* [`i2cylib.network.I2TCP.Server` _I2TCP server | 服务端_](https://github.com/i2cy/I2cylib/wiki/API-Document#server)
 
-#### **I2Target**
+#### **Client**
 >
-> **`class i2cylib.network.I2Scan.I2Target(hosts, ports, max_thread_allowed=512, echo=None)`**
-> > **Base 基类:** `object`
+> **`i2cylib.network.I2TCP.Client(self, hostname, port=24678, key=b"I2TCPbasicKey",
+                 watchdog_timeout=15, logger=None,
+                 max_buffer_size=100)`**
+> > **Base 基类:** `I2TCPclient`
 > >
-> > **Return 返回:** `I2Target`
+> > **Return 返回:** `Client`
 > >
-> > All scanner are based on `I2Target` object.
+> > I2TCP Client object, embedded with APIs: send, get, reset, connect
 > >
-> > 所有的扫描器类都是以`I2Target`为父类。
-> >
-> > `I2Target` is subscriptable, usage: `I2Target[host][port]`, this returns the port status of the target host.
-> >
-> > `I2Target`可以作为一个二维字典对指定的地址的端口状态进行查询，用法：`I2Target[host][port]`。
+> > I2TCP客户端对象，内嵌用户API有用于发送的send，用于筛选（可选）接收数据包的get，用于断开连接恢复初始状态的reset，用于建立I2TCP连接的connect
 > >
 > > | Arguments 形参     |                                                                                          |
 > > |--------------------|------------------------------------------------------------------------------------------|
-> > |     hosts          |(`List([str])`) Set the target hosts to apply scanner. 设置扫描的目标地址（列表形式）|
-> > |     ports          |(`List([int])`) Set the ports to scan in each host. 设置所需要扫描的端口（列表形式）|
-> > | max_thread_allowed |(`int` >=1 default: 512) Set the maximum number of threads to exist at the same time. 设置最大线程数，越大扫描速度越快，但可能会导致出错|
-> > |      echo          |(`i2cy.utils.stdout.Echo` default: None) Set the standard output API. 设置标准输出接口，接口必须来自`i2cy.utils.stdout.Echo`|
+> > |     hostname       |(`str`) Server address. 服务器地址                                                            |
+> > |       port         |(`int` default: _24678_) Server port. 服务器端口                                                               |
+> > |       key          |(`bytes` default: _b"I2TCPbasicKey"_) Dynamic key for authentication. 对称动态密钥                                       |
+> > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
+> > |     logger         |(`i2cylib.utils.Logger` default: _Logger()_) Client log output object. 日志器接口（来自于i2cylib.utils.logger.logger.Logger）|
+> > |   max_buffer_size  |(`int` >=0 default: _100_) Max pakcage buffer size. 最大包缓冲池大小（单位：个）                              |
 > >
-> > **`__len__(self)`**
+> > **`connect(self, timeout=10)`**
 > > >
 > > > **Return 返回:** `int`
 > > >
