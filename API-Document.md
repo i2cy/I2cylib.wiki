@@ -219,52 +219,50 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > >
 > > **`connect(self, timeout=10)`**
 > > >
-> > > **Return 返回:** `int`
+> > > **Return 返回:** `bool` connection status. 连接状态
 > > >
-> > > Return the value of len(hosts) * len(ports).
+> > > Build I2TCP connection to server and start watchdogs and reciver thread
 > > >
-> > > 返回端口状态二维字典总数
+> > > 连接至服务器，并启动看门狗线程和接收缓冲线程
+> > >
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     timeout        |(`int` >=0 default:_10_) Set the connection timeout time. 设置超时时间                      |
 > >
-> > **`__getitem__(self, item)`**
+> > **`send(self, data)`**
 > > >
-> > > **Return 返回:** `dict`
+> > > **Return 返回:** `int` Total length of data that sent to server. 总共发送的数据长度（包括I2TCP协议包头）
 > > >
-> > > Return all ports status dict of the target host.
+> > > Send data to server.
 > > >
-> > > 返回目标地址的所有端口的状态字典。
+> > > 向服务端发送数据。
 > > >
-> > > |  Arguments 形参  |                                                                                          |
-> > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   item           |(str) Target host. 目标地址（不含端口）|
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     data          |(`bytes`) Data that to be send to server (length must be smaller than 16MB). 待发送的数据，长度小于16MB|
 > >
-> > **`scan(self, timeout=3, wait=True, verbose=False, msg=b"GET /index.html HTTP/1.1")`**
+> > **`get(self, header=None, timeout=0)`**
 > > >
-> > > **Return 返回:** `I2Target`
+> > > **Return 返回:** `bytes` Depacked data, return `None` if no package is found/received. 解析后的包数据（不含协议层），若未找到数据包或超时，则返回`None`
 > > >
-> > > Start the scanner to scan target ports.
+> > > Get data from package buffer that received from server, you can also specify the package header that this method will retern
+> > > the oldest package that match this header you specified. Otherwise, this method will return the oldest package that received from
+> > > server.
 > > >
-> > > 启动端口扫描器执行扫描。
+> > > 从服务端数据包接收缓冲区获取数据包。你可以指定特定的包头部内容，过滤器会筛选出包含此头部的最先收到的包，否则将返回最先收到的包。
 > > >
-> > > |  Arguments 形参  |                                                                                          |
-> > > |------------------|------------------------------------------------------------------------------------------|
-> > > |   timeout        |(int >=0 default: 3) Set the timeout value for each scanner if it has one. 设置连接超时时间|
-> > > |     wait         |(bool default: _True_) Set weather should this scanner wait for all sub threads stop. 设置函数是否阻塞等待所有线程扫描完毕|
-> > > |   verbose        |(bool default: _False_) Allow scanner to output real time scan message in terminal. 允许扫描器实时输出扫描信息|
-> > > |     msg          |(bytes default: b"GET /index.html HTTP/1.1") Set the message to send in all scanner sub threads. 设置所有扫描器向服务端对应端口发送的数据|
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     header         |(`bytes` default: _None_) Package header to filter. 筛选的包头部，可留空|
+> > > |     timeout         |(`int` >=0 default:_0_) Set the max time to wait until a package is find/received. 设置超时值|
 > >
-> > **`is_open(self, host, port)`**
+> > **`reset(self)`**
 > > >
-> > > **Return 返回:** `bool`
+> > > **Return 返回:** `None`
 > > >
-> > > Return the selected target port status. If the target is still in testing, returns `None`.
+> > > Reset client and kill all sub threads, which means you will disconnect from server.
 > > >
-> > > 返回目标地址的指定端口的状态，若目标地址的目标端口仍在测试中，则返回`None`。
-> > >
-> > > |  Arguments 形参  |                                                                                          |
-> > > |------------------|------------------------------------------------------------------------------------------|
-> > > |     host         |(str) Set the target host. 目标地址|
-> > > |     port         |(int) Set the target port. 目标端口|
-
+> > > 重置客户端并结束所有子进程，同时会断开与服务器的连接。
 
 ## Crypto | 加密
 `i2cylib.crypto`
