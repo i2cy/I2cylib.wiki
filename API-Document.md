@@ -265,6 +265,53 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > > >
 > > > 重置客户端并结束所有子进程，同时会断开与服务器的连接。
 
+#### **Server**
+>
+> **`i2cylib.network.I2TCP.Server(self, key=b"I2TCPbasicKey", port=24678,
+                 max_con=20, logger=None, secured_connection=True,
+                 max_buffer_size=100, watchdog_timeout=15, timeout=20)`**
+> > **Base 基类:** `I2TCPserver`
+> >
+> > **Return 返回:** `Server`
+> >
+> > I2TCP Server object, embedded with APIs: start, kill, get_connection
+> >
+> > I2TCP客户端对象，内嵌用户API有用于发送的send，用于筛选（可选）接收数据包的get，用于断开连接恢复初始状态的reset，用于建立I2TCP连接的connect
+> >
+> > | Arguments 形参     |                                                                                          |
+> > |--------------------|------------------------------------------------------------------------------------------|
+> > |     hostname       |(`str`) Server address. 服务器地址                                                            |
+> > |       port         |(`int` default: _24678_) Server port. 服务器端口                                                               |
+> > |       key          |(`bytes` default: _b"I2TCPbasicKey"_) Dynamic key for authentication. 对称动态密钥                                       |
+> > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
+> > |     logger         |(`i2cylib.utils.Logger` default: _Logger()_) Client log output object. 日志器接口（来自于i2cylib.utils.logger.logger.Logger）|
+> > |   max_buffer_size  |(`int` >=0 default: _100_) Max pakcage buffer size. 最大包缓冲池大小（单位：个）                              |
+> >
+> > **`connect(self, timeout=10)`**
+> > >
+> > > **Return 返回:** `bool` connection status. 连接状态
+> > >
+> > > Build I2TCP connection to server and start watchdogs and reciver thread
+> > >
+> > > 连接至服务器，并启动看门狗线程和接收缓冲线程
+> > >
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     timeout        |(`int` >=0 default:_10_) Set the connection timeout time. 设置超时时间                      |
+> >
+> > **`send(self, data)`**
+> > >
+> > > **Return 返回:** `int` Total length of data that sent to server. 总共发送的数据长度（包括I2TCP协议包头）
+> > >
+> > > Send data to server.
+> > >
+> > > 向服务端发送数据。
+> > >
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     data          |(`bytes`) Data that to be send to server (length must be smaller than 16MB). 待发送的数据，长度小于16MB|
+> >
+
 ## Crypto | 加密
 `i2cylib.crypto`
 
