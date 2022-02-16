@@ -289,14 +289,22 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
 > > |      timeout       |(`int` >=1 default: _20_) Connection timeout. 连接超时时间                                              |
 > >
-> > Example to create a I2TCP server at 0.0.0.0:12000 with token b"testToken123". 
+> > Example to create a I2TCP server at 0.0.0.0:12000 with token b"testToken123". When the first connection has been handled, handler will repeat the 
+> > data and send it back to client until handler received a pakcage b"CLOSE"
 > >
-> > 以下典例创建了一个监听12000端口的I2TCP服务器，并阻塞等待接入的连接
+> > 以下典例创建了一个监听12000端口的I2TCP服务器，并阻塞等待接入的连接，接到第一个来访连接后，将接收来访连接的数据并原封不动地发送回去，直到接收到b"CLOSE"
 > >
 > >     from i2cylib import Server
 > >     srv = Server(key=b"testToken123", port=12000)
 > >     srv.start()
 > >     con = srv.get_connection(wait=True)
+> >     while True:
+> >         data = con.get()
+> >         if data is not None:
+> >             con.send(data)
+> >             if data == b"CLOSE":
+> >                 con.kill()
+> >                 break
 > >
 > > **`start(self, port=None)`**
 > > >
