@@ -21,7 +21,7 @@ _注意：所有受保护的接口都不在此文档中显示_
 ### `i2cylib.network` sub catalogue | 子目录
 * [`i2cylib.network.I2Scan`  _port scanner | 端口扫描_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2cylibnetworki2scan-source-%E6%BA%90%E7%A0%81)
 * [`i2cylib.network.I2TCP`  _secured socket based on TCP | 高度封装的TCP安全套接字通讯接口_](https://github.com/i2cy/I2cylib/wiki/API-Document#i2cylibnetworki2tcp-source-%E6%BA%90%E7%A0%81)
-* `i2cylib.network.i2tcp_basic` _the base classes of I2TCP (protected) | I2TCP基类（保留）_
+* `i2cylib.network.i2tcp_basic` _the base classes of I2TCP (protected) | I2TCP基类（保留不予展示）_
 
 ### `i2cylib.network.I2Scan` [[source 源码]](https://github.com/i2cy/I2cylib/blob/master/i2cylib/network/I2Scan/i2scan.py)
 A port scanning tool, which has its own command line version, use command `i2scan` in terminal for more.
@@ -288,6 +288,15 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > > |   max_buffer_size  |(`int` >=0 default: _100_) Max pakcage buffer size. 最大包缓冲池大小（单位：个）                              |
 > > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
 > > |      timeout       |(`int` >=1 default: _20_) Connection timeout. 连接超时时间                                              |
+> >
+> > Example to create a I2TCP server at 0.0.0.0:12000 with token b"testToken123". 
+> >
+> > 以下典例创建了一个监听12000端口的I2TCP服务器，并阻塞等待接入的连接
+> >
+> >     from i2cylib import Server
+> >     srv = Server(key=b"testToken123", port=12000)
+> >     srv.start()
+> >     con = srv.get_connection(wait=True)
 > >
 > > **`start(self, port=None)`**
 > > >
