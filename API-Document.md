@@ -321,6 +321,65 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > > > |--------------------|------------------------------------------------------------------------------------------|
 > > > |      wait          |(`bool` default:_False_) Should the method wait while no connections to be handled. 设置当没有待处理的连接时是否阻塞等待|
 
+#### **Handler**
+>
+> **`i2cylib.network.I2TCP.Handler(self, srv, addr, parent, timeout=20,
+                 buffer_max=256, watchdog_timeout=15, temp_dir="temp")`**
+> > **Base 基类:** `I2TCPhandler`
+> >
+> > **Return 返回:** `Handler`
+> >
+> > I2TCP server connection handler, it provides API like kill, get and send. Handler object usually can not initialized by user, it is generated from
+> > i2cylib.network.I2TCP.Server.get_connection() method.
+> >
+> > I2TCP服务端连接句柄处理对象，提供用于获取数据包的get，发送数据包的send，以及用于断开连接的kill三个API接口。通常Handler对象是由
+> > i2cylib.network.I2TCP.Server.get_connection()自动生成的，不需要用户手动初始化，不过为了文档完整性，还是将初始化的形参列表展示说明。
+> >
+> > | Arguments 形参     |                                                                                          |
+> > |--------------------|------------------------------------------------------------------------------------------|
+> > |       srv          |(`socket.socket`) raw socket object. socket对象                                       |
+> > |       addr         |(`tuple`) Connection address. 来访连接地址。                                           |
+> > |      parent        |(`i2cylib.network.I2TCP.Server`) Server object. Server对象          ||
+> > |      timeout       |(`int` >=1 default: _20_) Connection timeout. 连接超时时间                                              |
+> > |   buffer_max       |(`int` >=0 default: _100_) Max pakcage buffer size. 最大包缓冲池大小（单位：个）                              |
+> > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
+> > |     temp_dir       |(`str` default: _"temp"_) Cache directory path (abandoned). 临时缓存目录（已废弃，设置无用）|
+> >
+> > **`send(self, data)`**
+> > >
+> > > **Return 返回:** `int` Total length of data that sent to client. 总共发送的数据长度（包括I2TCP协议包头）
+> > >
+> > > Send data to client.
+> > >
+> > > 向连接的客户端发送数据。
+> > >
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     data          |(`bytes`) Data that to be send to client (length must be smaller than 16MB). 待发送的数据，长度小于16MB|
+> >
+> > **`get(self, header=None, timeout=0)`**
+> > >
+> > > **Return 返回:** `bytes` Depacked data, return `None` if no package is found/received. 解析后的包数据（不含协议层），若未找到数据包或超时，则返回`None`
+> > >
+> > > Get data from package buffer that received from client, you can also specify the package header that this method will retern
+> > > the oldest package that match this header you specified. Otherwise, this method will return the oldest package that received from
+> > > client.
+> > >
+> > > 从连接客户端数据包接收缓冲区获取数据包。你可以指定特定的包头部内容，过滤器会筛选出包含此头部的最先收到的包，否则将返回最先收到的包。
+> > >
+> > > | Arguments 形参     |                                                                                          |
+> > > |--------------------|------------------------------------------------------------------------------------------|
+> > > |     header         |(`bytes` default: _None_) Package header to filter. 筛选的包头部，可留空|
+> > > |     timeout         |(`int` >=0 default:_0_) Set the max time to wait until a package is find/received. 设置超时值|
+> >
+> > **`kill(self)`**
+> > >
+> > > **Return 返回:** `None`
+> > >
+> > > Close the connection and kill all sub threads, which means you will disconnect from client.
+> > >
+> > > 重置与连接的客户端的TCP/IP连接，即断开连接
+
 ## Crypto | 加密
 `i2cylib.crypto`
 
