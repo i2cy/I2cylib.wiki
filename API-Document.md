@@ -276,41 +276,50 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > >
 > > I2TCP Server object, embedded with APIs: start, kill, get_connection
 > >
-> > I2TCP客户端对象，内嵌用户API有用于发送的send，用于筛选（可选）接收数据包的get，用于断开连接恢复初始状态的reset，用于建立I2TCP连接的connect
+> > I2TCP服务端对象，内嵌的API有用于启动服务器的start，用于关闭服务器的kill，用于获取连接handler对象的get_connection
 > >
 > > | Arguments 形参     |                                                                                          |
 > > |--------------------|------------------------------------------------------------------------------------------|
-> > |     hostname       |(`str`) Server address. 服务器地址                                                            |
-> > |       port         |(`int` default: _24678_) Server port. 服务器端口                                                               |
-> > |       key          |(`bytes` default: _b"I2TCPbasicKey"_) Dynamic key for authentication. 对称动态密钥                                       |
-> > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
+> > |       key          |(`bytes` default: _b"I2TCPbasicKey"_) Dynamic key for authentication. 对称动态密钥          |
+> > |       port         |(`int` default: _24678_) Server port. 服务器端口                                           |
+> > |      max_con       |(`int` >=0 default:_20_) Max connection counts that allowed to be handled by server. 服务器最大同时连接数|
 > > |     logger         |(`i2cylib.utils.Logger` default: _Logger()_) Client log output object. 日志器接口（来自于i2cylib.utils.logger.logger.Logger）|
+> > | secured_connection |(`bool` default:_True_) Use secured socket layer and random session key to encrypt data. 是否使用安全连接模式|
 > > |   max_buffer_size  |(`int` >=0 default: _100_) Max pakcage buffer size. 最大包缓冲池大小（单位：个）                              |
+> > |  watchdog_timeout  |(`int` >=1 default: _15_) Watchdog timeout. 守护线程超时时间                                                |
+> > |      timeout       |(`int` >=1 default: _20_) Connection timeout. 连接超时时间                                              |
 > >
-> > **`connect(self, timeout=10)`**
+> > **`start(self, port=None)`**
 > > >
-> > > **Return 返回:** `bool` connection status. 连接状态
+> > > **Return 返回:** `None`
 > > >
-> > > Build I2TCP connection to server and start watchdogs and reciver thread
+> > > Build I2TCP server and start to listening the target port
 > > >
-> > > 连接至服务器，并启动看门狗线程和接收缓冲线程
+> > > 启动服务器
 > > >
 > > > | Arguments 形参     |                                                                                          |
 > > > |--------------------|------------------------------------------------------------------------------------------|
-> > > |     timeout        |(`int` >=0 default:_10_) Set the connection timeout time. 设置超时时间                      |
+> > > |      port          |(`int` default:_None_) Update server port. 重新设置服务器监听端口                      |
 > >
-> > **`send(self, data)`**
+> > **`kill(self)`**
 > > >
-> > > **Return 返回:** `int` Total length of data that sent to server. 总共发送的数据长度（包括I2TCP协议包头）
+> > > **Return 返回:** `None`
 > > >
-> > > Send data to server.
+> > > Shutdown server and stop every sub threads
 > > >
-> > > 向服务端发送数据。
+> > > 关闭I2TCP服务端并结束所有子进程。
+> >
+> > **`get_connection(self, wait=False)`**
+> > >
+> > > **Return 返回:** [`Handler` Connection handler. 连接句柄处理接口]((https://github.com/i2cy/I2cylib/wiki/API-Document#handler))
+> > >
+> > > Build I2TCP server and start to listening the target port
+> > >
+> > > 启动服务器
 > > >
 > > > | Arguments 形参     |                                                                                          |
 > > > |--------------------|------------------------------------------------------------------------------------------|
-> > > |     data          |(`bytes`) Data that to be send to server (length must be smaller than 16MB). 待发送的数据，长度小于16MB|
-> >
+> > > |      wait          |(`bool` default:_False_) Should the method wait while no connections to be handled. 设置当没有待处理的连接时是否阻塞等待|
 
 ## Crypto | 加密
 `i2cylib.crypto`
