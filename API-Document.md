@@ -311,7 +311,7 @@ A secured extended socket protocol based-on TCP/IP. I2TCP has reached its new ge
 > >
 > > **`get_connection(self, wait=False)`**
 > > >
-> > > **Return 返回:** [`Handler` Connection handler. 连接句柄处理接口]((https://github.com/i2cy/I2cylib/wiki/API-Document#handler))
+> > > **Return 返回:** [`Handler` Connection handler. 连接句柄处理接口](https://github.com/i2cy/I2cylib/wiki/API-Document#handler)
 > > >
 > > > Build I2TCP server and start to listening the target port
 > > >
